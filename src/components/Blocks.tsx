@@ -1,8 +1,8 @@
 import { useRef, useState, type ReactNode } from "react";
-import { Languages, X, Eye } from "lucide-react";
+import { Languages, Play, Square, X, Eye, Volume2 } from "lucide-react";
 import type { Block, Lesson } from "../types";
 import { records, save } from "../services/store";
-
+import type { Speech } from "../services/speech";
 function Reveal({
   children,
   answer = false,
@@ -74,10 +74,12 @@ export function Content({
   block: b,
   lesson,
   folder,
+  speech,
 }: {
   block: Block;
   lesson: Lesson;
   folder: string;
+  speech: Speech;
 }) {
   const key = lesson.id + "/" + b.id;
   const [value, set] = useState(() => records.answers[key]?.value ?? "");
@@ -89,6 +91,21 @@ export function Content({
       updatedAt: Date.now(),
     });
   }
+  function sound(text: string, id = key, speaker?: string) {
+    const on = speech.active === id;
+    return (
+      <button
+        aria-label={on ? "停止" : "再生 " + text}
+        disabled={!speech.voices.length}
+        className="sound"
+        onClick={() =>
+          on ? speech.stop() : speech.play([{ text, id, speaker }])
+        }
+      >
+        {on ? <Square /> : <Volume2 />}
+      </button>
+    );
+  }
   switch (b.type) {
     case "image":
       return <Picture block={b} folder={folder} />;
@@ -96,15 +113,37 @@ export function Content({
       return <p>{b.text}</p>;
     case "conversation": {
       const queue = b.lines.map((l) => ({ ...l, id: key + "/" + l.id }));
+      const playing = queue.some((l) => l.id === speech.active);
       return (
         <section>
           <header>
             <h2>Conversation</h2>
+            <button
+              className="playall"
+              disabled={!speech.voices.length}
+              onClick={() => (playing ? speech.stop() : speech.play(queue))}
+            >
+              {playing ? (
+                <>
+                  <Square />
+                  停止
+                </>
+              ) : (
+                <>
+                  <Play />
+                  通し再生
+                </>
+              )}
+            </button>
           </header>
           {queue.map((l) => (
-            <div key={l.id} className="line">
+            <div
+              key={l.id}
+              className={"line " + (speech.active === l.id ? "active" : "")}
+            >
               <b>{l.speaker}</b>
               <span lang="en">{l.text}</span>
+              {sound(l.text, l.id, l.speaker)}
             </div>
           ))}
           <Reveal>
@@ -122,8 +161,11 @@ export function Content({
         <section>
           <header>
             <h2>Reading</h2>
+            {sound(b.text)}
           </header>
-          <p lang="en">{b.text}</p>
+          <p lang="en" className={speech.active === key ? "active" : ""}>
+            {b.text}
+          </p>
           <Reveal>{b.translation}</Reveal>
         </section>
       );
@@ -139,8 +181,13 @@ export function Content({
             return (
               <div key={i}>
                 <strong lang="en">{text}</strong>　{item.meaning}{" "}
+                {sound(text, key + i)}
                 {"note" in item && item.note && <p>{item.note}</p>}
-                {item.example && <div lang="en">{item.example}</div>}
+                {item.example && (
+                  <div lang="en">
+                    {item.example} {sound(item.example, key + "ex" + i)}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -152,7 +199,9 @@ export function Content({
           <h2>{b.title}</h2>
           <p>{b.text}</p>
           {b.examples.map((t, i) => (
-            <div key={i}>{t}</div>
+            <div key={i}>
+              {t} {sound(t, key + i)}
+            </div>
           ))}
         </section>
       );

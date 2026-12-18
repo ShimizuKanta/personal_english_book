@@ -345,6 +345,42 @@ footer {
 .arrow {
   color: #74837d;
 }
+.sub {
+  width: min(720px, 92%);
+  margin: 32px auto 80px;
+}
+.sub h1 {
+  margin: 24px 0;
+}
+.sub article {
+  margin-bottom: 20px;
+  padding: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: white;
+}
+.sub h2:not(:first-child) {
+  margin-top: 32px;
+}
+.sub p {
+  margin: 10px 0;
+  line-height: 1.9;
+}
+.voice {
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.voice label {
+  flex: 1;
+}
+.voice select {
+  width: 50%;
+  border: 1px solid var(--rule);
+  padding: 10px;
+  background: #fbfcf9;
+  border-radius: 8px;
+}
 [role="alert"],
 [role="status"] {
   background: #fff2d6;
@@ -460,6 +496,20 @@ footer {
   font-size: 16px;
   color: var(--green);
   vertical-align: middle;
+}
+.paper .sound {
+  padding: 5px;
+  width: 40px;
+  border-radius: 50%;
+}
+.paper .playall {
+  background: #e5f1eb;
+  border-radius: 22px;
+  padding: 8px 16px;
+}
+.paper .active,
+.paper .sound:has(.lucide-square) {
+  background: #fff1c8;
 }
 .paper .reveal {
   margin-top: 6px;

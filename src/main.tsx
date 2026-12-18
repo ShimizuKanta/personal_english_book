@@ -1,22 +1,25 @@
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Settings as Gear } from "lucide-react";
 import { Home } from "./components/Home";
+import { Preferences } from "./components/Guide";
 import { Reader } from "./components/Reader";
-import { initialize, flush } from "./services/store";
+import { initialize, flush, records, defaults, save } from "./services/store";
 import { catalog } from "./services/repository";
-import type { Category } from "./types";
+import { useSpeech } from "./services/speech";
+import type { Category, Settings } from "./types";
 import "./styles.css";
 function App() {
   const [categories, set] = useState<Category[]>();
   const [failed, fail] = useState(false);
   const [storage, warn] = useState(false);
+  const [settings, change] = useState(defaults);
   const [hash, route] = useState(location.hash);
-
+  const speech = useSpeech();
   useEffect(() => {
     const navigate = () => {
       flush();
-
+      speech.stop();
       route(location.hash);
       window.scrollTo(0, 0);
     };
@@ -24,10 +27,15 @@ function App() {
     window.addEventListener("storagefailure", () => warn(true));
     Promise.all([catalog(), initialize().catch(() => warn(true))])
       .then(([data]) => {
+        change(records.settings.current ?? defaults);
         set(data);
       })
       .catch(() => fail(true));
   }, []);
+  function update(next: Settings) {
+    change(next);
+    save("settings", "current", next);
+  }
   if (!categories)
     return (
       <main className="sub">
@@ -54,6 +62,12 @@ function App() {
               <BookOpen />
               Personal English Book
             </a>
+            <nav>
+              <a href="#/settings" aria-label="設定">
+                <Gear />
+                <span>設定</span>
+              </a>
+            </nav>
           </div>
         </header>
       )}
@@ -62,8 +76,25 @@ function App() {
           学習記録を保存できません。ブラウザの空き容量とサイトデータの設定を確認してください。
         </div>
       )}
+      {(reader || screen === "settings") && speech.error && (
+        <div role="status">{speech.error}</div>
+      )}
       {reader ? (
-        <Reader key={id} scene={scene.id} entry={entry} />
+        <Reader
+          key={id}
+          scene={scene.id}
+          entry={entry}
+          speech={speech}
+          settings={settings}
+          update={update}
+        />
+      ) : screen === "settings" ? (
+        <Preferences
+          categories={categories}
+          speech={speech}
+          settings={settings}
+          update={update}
+        />
       ) : (
         <Home categories={categories} selected={screen === "scene" ? id : ""} />
       )}

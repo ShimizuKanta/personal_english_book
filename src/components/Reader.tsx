@@ -1,13 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Check } from "lucide-react";
-import type { Entry, Lesson, Page } from "../types";
+import { ChevronLeft, ChevronRight, Check, Settings2 } from "lucide-react";
+import type { Entry, Lesson, Settings, Page } from "../types";
 import { save, records, flush } from "../services/store";
 import { asset, loadLesson } from "../services/repository";
+import type { Speech } from "../services/speech";
 import { Content } from "./Blocks";
 
 type Props = {
   entry: Entry;
   scene: string;
+  settings: Settings;
+  update: (s: Settings) => void;
+  speech: Speech;
 };
 export function Reader(props: Props) {
   const [lesson, set] = useState<Lesson>();
@@ -24,6 +28,7 @@ export function Reader(props: Props) {
     return () => {
       live = false;
       flush();
+      props.speech.stop();
     };
   }, []);
   if (!lesson)
@@ -40,7 +45,7 @@ export function Reader(props: Props) {
   return <Book {...props} lesson={lesson} />;
 }
 function Book(props: Props & { lesson: Lesson }) {
-  const { lesson: l, scene } = props;
+  const { lesson: l, speech, scene } = props;
   const [index, set] = useState(() =>
     Math.max(
       0,
@@ -61,6 +66,7 @@ function Book(props: Props & { lesson: Lesson }) {
   }, [page, done]);
   function go(i: number) {
     flush();
+    speech.stop();
     set(i);
     window.scrollTo(0, 0);
   }
@@ -82,6 +88,9 @@ function Book(props: Props & { lesson: Lesson }) {
           <Check />
           {done ? "完了済み" : "完了にする"}
         </button>
+        <a href="#/settings" aria-label="設定">
+          <Settings2 />
+        </a>
       </div>
       <Sheet
         key={page.id}
@@ -116,6 +125,7 @@ function Sheet({
   page,
   lesson,
   entry,
+  speech,
   zoom,
 
   pages,
@@ -169,6 +179,7 @@ function Sheet({
                   folder={asset(
                     entry.path.slice(0, entry.path.lastIndexOf("/") + 1),
                   )}
+                  speech={speech}
                 />
               ))}
             </div>
