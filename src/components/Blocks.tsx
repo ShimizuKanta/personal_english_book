@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Languages, X, Eye } from "lucide-react";
 import type { Block, Lesson } from "../types";
+import { records, save } from "../services/store";
 
 function Reveal({
   children,
@@ -79,6 +80,15 @@ export function Content({
   folder: string;
 }) {
   const key = lesson.id + "/" + b.id;
+  const [value, set] = useState(() => records.answers[key]?.value ?? "");
+  function input(value: string) {
+    set(value);
+    save("answers", key, {
+      value,
+      revision: lesson.revision,
+      updatedAt: Date.now(),
+    });
+  }
   switch (b.type) {
     case "image":
       return <Picture block={b} folder={folder} />;
@@ -146,7 +156,51 @@ export function Content({
           ))}
         </section>
       );
-    default:
-      return null;
+    case "exercise":
+      return (
+        <section>
+          <header>
+            <h2>Exercise</h2>
+            <Reveal answer>
+              <p>{b.answer}</p>
+              {b.answerExplanation}
+            </Reveal>
+          </header>
+          <p>{b.prompt}</p>
+          {b.kind === "choice" ? (
+            b.options?.map((option) => (
+              <label key={option} className="choice">
+                <input
+                  type="radio"
+                  name={key}
+                  checked={value === option}
+                  onChange={() => input(option)}
+                />
+                {option}
+              </label>
+            ))
+          ) : (
+            <textarea
+              value={value}
+              aria-label={b.prompt}
+              onChange={(e) => input(e.target.value)}
+              placeholder="英語で入力…"
+            />
+          )}
+        </section>
+      );
+    case "note":
+      return (
+        <section>
+          <h2>Notes</h2>
+          <textarea
+            value={value}
+            aria-label="メモ"
+            style={{ height: b.height }}
+            onChange={(e) => input(e.target.value)}
+            placeholder="自由にメモしましょう"
+          />
+        </section>
+      );
   }
 }
