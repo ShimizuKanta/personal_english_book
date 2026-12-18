@@ -4,8 +4,9 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "catalog": "node scripts/build-lesson-index.mjs",
+    "dev": "npm run catalog && vite",
+    "build": "npm run catalog && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

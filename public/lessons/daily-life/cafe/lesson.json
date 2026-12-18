@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "cafe",
+  "title": "At a Café",
+  "titleJa": "カフェで注文する",
+  "level": "A1",
+  "revision": 1,
+  "order": 1,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "カフェのテラスと赤いひさし",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Barista",
+              "text": "Hi! What can I get for you?",
+              "translation": "こんにちは。ご注文は？"
+            },
+            {
+              "id": "line1",
+              "speaker": "Customer",
+              "text": "Could I have a cappuccino, please?",
+              "translation": "カプチーノをお願いします。"
+            },
+            {
+              "id": "line2",
+              "speaker": "Barista",
+              "text": "Of course. For here or to go?",
+              "translation": "もちろんです。店内ですか、お持ち帰りですか？"
+            },
+            {
+              "id": "line3",
+              "speaker": "Customer",
+              "text": "For here, please.",
+              "translation": "店内でお願いします。"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "Could I have ...?",
+              "meaning": "〜をいただけますか？",
+              "example": "Could I have a glass of water?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "to go",
+              "meaning": "持ち帰りで",
+              "example": "Two coffees to go, please."
+            }
+          ]
+        },
+        {
+          "type": "grammar",
+          "id": "grammar",
+          "title": "a と an の使い分け",
+          "text": "次の語が母音の音で始まるときは an を使います。",
+          "examples": [
+            "a cappuccino / an iced tea"
+          ]
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "店内で飲むときの返事は？",
+          "options": [
+            "To go, please.",
+            "For here, please."
+          ],
+          "answer": "For here, please."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "持ち帰りでアイスティーを1杯、丁寧に注文してみましょう。",
+          "answer": "Could I have an iced tea to go, please?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "id": "tip",
+          "text": "最後は声に出して練習しましょう。注文する飲み物を変えて、もう一度読んでみてください。"
+        },
+        {
+          "id": "review",
+          "type": "reading",
+          "text": "Could I have an iced coffee, please? Oh, and a glass of water, too. To go, please.",
+          "translation": "アイスコーヒーをお願いします。あ、それとお水も一杯。持ち帰りでお願いします。"
+        },
+        {
+          "id": "fill",
+          "type": "exercise",
+          "kind": "fill",
+          "prompt": "Could I have ___ iced coffee, please?",
+          "answer": "an",
+          "answerExplanation": "iced は母音の音で始まります。"
+        },
+        {
+          "id": "review-notes",
+          "type": "note",
+          "height": 260
+        }
+      ]
+    }
+  ]
+}
