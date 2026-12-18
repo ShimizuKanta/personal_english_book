@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "lunch",
+  "title": "A Lunch Invitation",
+  "titleJa": "同僚をランチに誘う",
+  "level": "B1",
+  "revision": 1,
+  "order": 2,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "ランチのテーブルとパスタのお皿",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Kim",
+              "text": "Would you like to grab lunch?",
+              "translation": "ランチに行きませんか？"
+            },
+            {
+              "id": "line1",
+              "speaker": "Alex",
+              "text": "I'd love to. Where shall we go?",
+              "translation": "ぜひ。どこに行きましょうか？"
+            },
+            {
+              "id": "line2",
+              "speaker": "Kim",
+              "text": "There's a nice place across the street.",
+              "translation": "通りの向かいにいいお店があります。"
+            },
+            {
+              "id": "line3",
+              "speaker": "Alex",
+              "text": "Great. I'll meet you downstairs.",
+              "translation": "いいですね。下で会いましょう。"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "Would you like to ...?",
+              "meaning": "〜しませんか？",
+              "example": "Would you like to join us?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "across the street",
+              "meaning": "通りの向かいに",
+              "example": "The café is across the street."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "There's a nice place across the street.",
+          "translation": "通りの向かいにいいお店があります。"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "誘いを喜んで受ける表現は？",
+          "options": [
+            "I'd love to.",
+            "Maybe another time."
+          ],
+          "answer": "I'd love to."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "同僚をコーヒーに誘いましょう。",
+          "answer": "Would you like to grab a coffee?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}

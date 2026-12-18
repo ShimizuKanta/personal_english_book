@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "market",
+  "title": "At the Market",
+  "titleJa": "市場で買い物をする",
+  "level": "A1",
+  "revision": 1,
+  "order": 2,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "果物と野菜が並ぶ市場の屋台",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Customer",
+              "text": "How much are these apples?",
+              "translation": "このリンゴはいくらですか？"
+            },
+            {
+              "id": "line1",
+              "speaker": "Vendor",
+              "text": "They're two euros a kilo.",
+              "translation": "1キロ2ユーロです。"
+            },
+            {
+              "id": "line2",
+              "speaker": "Customer",
+              "text": "I'll take half a kilo, please.",
+              "translation": "半キロください。"
+            },
+            {
+              "id": "line3",
+              "speaker": "Vendor",
+              "text": "Here you go. Anything else?",
+              "translation": "どうぞ。ほかには？"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "I'll take ...",
+              "meaning": "〜を買います。",
+              "example": "I'll take three of these."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "a kilo",
+              "meaning": "1キロあたり",
+              "example": "Pears are three euros a kilo."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "I'll take half a kilo, please.",
+          "translation": "半キロください。"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "500グラム欲しいときは？",
+          "options": [
+            "Half a kilo, please.",
+            "Two kilos, please."
+          ],
+          "answer": "Half a kilo, please."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "オレンジの値段を聞いてみましょう。",
+          "answer": "How much are these oranges?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}

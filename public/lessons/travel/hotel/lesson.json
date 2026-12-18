@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "hotel",
+  "title": "Checking In",
+  "titleJa": "ホテルにチェックインする",
+  "level": "A2",
+  "revision": 1,
+  "order": 2,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "ホテル正面とエントランス",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Guest",
+              "text": "Hi, I have a reservation under Lee.",
+              "translation": "こんにちは。リーの名前で予約しています。"
+            },
+            {
+              "id": "line1",
+              "speaker": "Staff",
+              "text": "Welcome! May I see your ID?",
+              "translation": "ようこそ！身分証を拝見できますか？"
+            },
+            {
+              "id": "line2",
+              "speaker": "Guest",
+              "text": "Here you are. Is breakfast included?",
+              "translation": "どうぞ。朝食は含まれていますか？"
+            },
+            {
+              "id": "line3",
+              "speaker": "Staff",
+              "text": "Yes, we serve it from seven to ten.",
+              "translation": "はい、7時から10時までです。"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "I have a reservation under ...",
+              "meaning": "〜の名前で予約しています。",
+              "example": "I have a reservation under Miller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "included",
+              "meaning": "含まれている",
+              "example": "Dinner is included."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "Here you are. Is breakfast included?",
+          "translation": "どうぞ。朝食は含まれていますか？"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "朝食は何時からですか？",
+          "options": [
+            "At ten.",
+            "At seven."
+          ],
+          "answer": "At seven."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "夕食が含まれるか聞きましょう。",
+          "answer": "Is dinner included?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}

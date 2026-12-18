@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "office",
+  "title": "Meeting a Colleague",
+  "titleJa": "職場で自己紹介する",
+  "level": "A2",
+  "revision": 1,
+  "order": 1,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "窓辺の観葉植物と仕事用デスク",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Alex",
+              "text": "Hi, I'm Alex. I just joined the team.",
+              "translation": "こんにちは。新しく入ったアレックスです。"
+            },
+            {
+              "id": "line1",
+              "speaker": "Kim",
+              "text": "Nice to meet you! I'm Kim.",
+              "translation": "はじめまして！キムです。"
+            },
+            {
+              "id": "line2",
+              "speaker": "Alex",
+              "text": "What do you do here?",
+              "translation": "ここではどんな仕事をしていますか？"
+            },
+            {
+              "id": "line3",
+              "speaker": "Kim",
+              "text": "I work in design. How about you?",
+              "translation": "デザインを担当しています。あなたは？"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "I work in ...",
+              "meaning": "〜の分野で働いています。",
+              "example": "I work in marketing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "join",
+              "meaning": "加わる",
+              "example": "I joined the team in May."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "What do you do here?",
+          "translation": "ここではどんな仕事をしていますか？"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "同じ質問を相手に返すには？",
+          "options": [
+            "What time is it?",
+            "How about you?"
+          ],
+          "answer": "How about you?"
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "営業の仕事をしていると伝えましょう。",
+          "answer": "I work in sales."
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}

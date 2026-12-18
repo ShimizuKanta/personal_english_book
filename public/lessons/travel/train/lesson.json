@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "train",
+  "title": "At the Station",
+  "titleJa": "駅で乗り場を尋ねる",
+  "level": "A1",
+  "revision": 1,
+  "order": 1,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "山を背景に高架を走る列車",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Traveler",
+              "text": "Excuse me. Where's the train to York?",
+              "translation": "すみません。ヨーク行きの電車はどこですか？"
+            },
+            {
+              "id": "line1",
+              "speaker": "Staff",
+              "text": "It leaves from platform six.",
+              "translation": "6番線から出ます。"
+            },
+            {
+              "id": "line2",
+              "speaker": "Traveler",
+              "text": "Is it a direct train?",
+              "translation": "直通ですか？"
+            },
+            {
+              "id": "line3",
+              "speaker": "Staff",
+              "text": "Yes. It takes about an hour.",
+              "translation": "はい。1時間ほどかかります。"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "Is it a direct train?",
+              "meaning": "直通列車ですか？",
+              "example": "Is it a direct train to London?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "platform",
+              "meaning": "駅のホーム",
+              "example": "Meet me on platform two."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "Is it a direct train?",
+          "translation": "直通ですか？"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "ヨーク行きは何番線から出ますか？",
+          "options": [
+            "Platform six.",
+            "Platform two."
+          ],
+          "answer": "Platform six."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "ロンドン行きの電車がどこか尋ねましょう。",
+          "answer": "Excuse me. Where's the train to London?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "park",
+  "title": "Weekend Plans",
+  "titleJa": "週末の予定を立てる",
+  "level": "A2",
+  "revision": 1,
+  "order": 3,
+  "pages": [
+    {
+      "id": "scene",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "image",
+          "id": "scene",
+          "src": "images/scene.svg",
+          "alt": "池とベンチのある緑豊かな公園",
+          "height": 224
+        },
+        {
+          "type": "conversation",
+          "id": "chat",
+          "lines": [
+            {
+              "id": "line0",
+              "speaker": "Mia",
+              "text": "Are you free on Saturday?",
+              "translation": "土曜日は空いてる？"
+            },
+            {
+              "id": "line1",
+              "speaker": "Sam",
+              "text": "Yes, I am. What's up?",
+              "translation": "うん、どうしたの？"
+            },
+            {
+              "id": "line2",
+              "speaker": "Mia",
+              "text": "How about a picnic in the park?",
+              "translation": "公園でピクニックはどう？"
+            },
+            {
+              "id": "line3",
+              "speaker": "Sam",
+              "text": "Sounds great! Let's meet at noon.",
+              "translation": "いいね！正午に会おう。"
+            }
+          ]
+        },
+        {
+          "type": "expression",
+          "id": "phrase",
+          "items": [
+            {
+              "phrase": "How about ...?",
+              "meaning": "〜はどうですか？",
+              "example": "How about a walk after lunch?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "layoutVersion": 1,
+      "blocks": [
+        {
+          "type": "vocabulary",
+          "id": "vocab",
+          "items": [
+            {
+              "term": "at noon",
+              "meaning": "正午に",
+              "example": "The concert starts at noon."
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "text": "How about a picnic in the park?",
+          "translation": "公園でピクニックはどう？"
+        },
+        {
+          "id": "check",
+          "type": "exercise",
+          "kind": "choice",
+          "prompt": "正午に会うときの表現は？",
+          "options": [
+            "At midnight.",
+            "At noon."
+          ],
+          "answer": "At noon."
+        },
+        {
+          "id": "write",
+          "type": "exercise",
+          "kind": "writing",
+          "prompt": "日曜日に友達をランチに誘いましょう。",
+          "answer": "How about lunch on Sunday?"
+        },
+        {
+          "type": "note",
+          "id": "memo",
+          "height": 132
+        }
+      ]
+    }
+  ]
+}
