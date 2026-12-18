@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { BookOpen, Settings as Gear } from "lucide-react";
+import { BookOpen, Settings as Gear, CircleHelp } from "lucide-react";
 import { Home } from "./components/Home";
-import { Preferences } from "./components/Guide";
+import { Guide, Preferences } from "./components/Guide";
 import { Reader } from "./components/Reader";
 import { initialize, flush, records, defaults, save } from "./services/store";
 import { catalog } from "./services/repository";
@@ -53,6 +53,7 @@ function App() {
   const scene = categories.find((c) => c.lessons.some((e) => e.id === id));
   const entry = scene?.lessons.find((e) => e.id === id);
   const reader = screen === "lesson" && entry && scene;
+  const back = screen === "scene" ? "/scene/" + id : "/";
   return (
     <>
       {!reader && (
@@ -63,6 +64,10 @@ function App() {
               Personal English Book
             </a>
             <nav>
+              <a href={"#/help" + back}>
+                <CircleHelp />
+                使い方
+              </a>
               <a href="#/settings" aria-label="設定">
                 <Gear />
                 <span>設定</span>
@@ -88,6 +93,8 @@ function App() {
           settings={settings}
           update={update}
         />
+      ) : screen === "help" ? (
+        <Guide back={"#/" + hash.split("/").slice(2).join("/")} />
       ) : screen === "settings" ? (
         <Preferences
           categories={categories}
