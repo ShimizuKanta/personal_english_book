@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Check, Settings2 } from "lucide-react";
-import type { Entry, Lesson, Settings, Page } from "../types";
-import { save, records, flush } from "../services/store";
+import type { Entry, Lesson, Settings, Mode, Page } from "../types";
+import { save, records, flush, inkKey } from "../services/store";
 import { asset, loadLesson } from "../services/repository";
 import type { Speech } from "../services/speech";
 import { Content } from "./Blocks";
-
+import { Ink, Tools, useInk } from "./Ink";
 type Props = {
   entry: Entry;
   scene: string;
@@ -54,7 +54,8 @@ function Book(props: Props & { lesson: Lesson }) {
   );
   const page = l.pages[index];
   const [done, mark] = useState(records.progress[l.id]?.status === "completed");
-  const zoom = 1;
+  const [mode, select] = useState<Mode>("read");
+  const [zoom, scale] = useState(1);
   useLayoutEffect(() => {
     const now = Date.now();
     save("progress", l.id, {
@@ -96,8 +97,10 @@ function Book(props: Props & { lesson: Lesson }) {
         key={page.id}
         {...props}
         page={page}
+        mode={mode}
+        select={select}
         zoom={zoom}
-
+        scale={scale}
         pages={pages}
       />
       <footer>
@@ -126,16 +129,23 @@ function Sheet({
   lesson,
   entry,
   speech,
+  mode,
+  select,
   zoom,
-
+  scale,
+  settings,
+  update,
   pages,
 }: Props & {
   page: Page;
   lesson: Lesson;
+  mode: Mode;
+  select: (m: Mode) => void;
   zoom: number;
-
+  scale: (n: number) => void;
   pages: string;
 }) {
+  const ink = useInk(inkKey(lesson.id, page));
   const viewport = useRef<HTMLDivElement>(null),
     body = useRef<HTMLDivElement>(null);
   const [width, resize] = useState(800),
@@ -152,6 +162,19 @@ function Sheet({
   const ratio = Math.min(1, (width - 16) / 800) * zoom;
   return (
     <>
+      <Tools
+        mode={mode}
+        settings={settings}
+        update={update}
+        select={(m) => {
+          speech.stop();
+          select(m);
+        }}
+        zoom={zoom}
+        scale={scale}
+        undo={ink.undo}
+        enabled={ink.enabled}
+      />
       {height > 1130 && (
         <div role="alert">
           このページは標準サイズを超えています。下にスクロールできます。
@@ -186,6 +209,15 @@ function Sheet({
             <div className="folio">
               Personal English Book <span>{pages}</span>
             </div>
+            <Ink
+              key={mode}
+              mode={mode}
+              settings={settings}
+              update={update}
+              lines={ink.lines}
+              commit={ink.commit}
+              height={height}
+            />
           </div>
         </div>
       </div>
