@@ -1,0 +1,183 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import type { Entry, Lesson, Page } from "../types";
+import { save, records, flush } from "../services/store";
+import { asset, loadLesson } from "../services/repository";
+import { Content } from "./Blocks";
+
+type Props = {
+  entry: Entry;
+  scene: string;
+};
+export function Reader(props: Props) {
+  const [lesson, set] = useState<Lesson>();
+  const [error, fail] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadLesson(props.entry)
+      .then((l) => {
+        if (live) set(l);
+      })
+      .catch(() => {
+        if (live) fail(true);
+      });
+    return () => {
+      live = false;
+      flush();
+    };
+  }, []);
+  if (!lesson)
+    return (
+      <div className="sub">
+        <a href={"#/scene/" + props.scene}>一覧へ戻る</a>
+        <p>
+          {error
+            ? "教材を読み込めません。再読み込みしてください。"
+            : "教材を開いています…"}
+        </p>
+      </div>
+    );
+  return <Book {...props} lesson={lesson} />;
+}
+function Book(props: Props & { lesson: Lesson }) {
+  const { lesson: l, scene } = props;
+  const [index, set] = useState(() =>
+    Math.max(
+      0,
+      l.pages.findIndex((p) => p.id === records.progress[l.id]?.lastPageId),
+    ),
+  );
+  const page = l.pages[index];
+  const [done, mark] = useState(records.progress[l.id]?.status === "completed");
+  const zoom = 1;
+  useLayoutEffect(() => {
+    const now = Date.now();
+    save("progress", l.id, {
+      status: done ? "completed" : "inProgress",
+      lastPageId: page.id,
+      lastViewedAt: now,
+      updatedAt: now,
+    });
+  }, [page, done]);
+  function go(i: number) {
+    flush();
+    set(i);
+    window.scrollTo(0, 0);
+  }
+  const pages = index + 1 + " / " + l.pages.length;
+  return (
+    <main className="reader">
+      <div className="bookbar">
+        <a href={"#/scene/" + scene}>
+          <ChevronLeft />
+          一覧
+        </a>
+        <b>{l.title}</b>
+        <span>{pages}</span>
+        <button
+          className={done ? "done" : "primary"}
+          onClick={() => mark(!done)}
+          aria-pressed={done}
+        >
+          <Check />
+          {done ? "完了済み" : "完了にする"}
+        </button>
+      </div>
+      <Sheet
+        key={page.id}
+        {...props}
+        page={page}
+        zoom={zoom}
+
+        pages={pages}
+      />
+      <footer>
+        <button disabled={!index} onClick={() => go(index - 1)}>
+          <ChevronLeft />
+          前のページ
+        </button>
+        <b>{pages}</b>
+        {index === l.pages.length - 1 ? (
+          <a href={"#/scene/" + scene}>
+            一覧へ戻る
+            <ChevronRight />
+          </a>
+        ) : (
+          <button onClick={() => go(index + 1)}>
+            次のページ
+            <ChevronRight />
+          </button>
+        )}
+      </footer>
+    </main>
+  );
+}
+function Sheet({
+  page,
+  lesson,
+  entry,
+  zoom,
+
+  pages,
+}: Props & {
+  page: Page;
+  lesson: Lesson;
+  zoom: number;
+
+  pages: string;
+}) {
+  const viewport = useRef<HTMLDivElement>(null),
+    body = useRef<HTMLDivElement>(null);
+  const [width, resize] = useState(800),
+    [height, extend] = useState(1130);
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(() => {
+      resize(viewport.current!.clientWidth);
+      extend(Math.max(1130, body.current!.offsetHeight + 58));
+    });
+    observer.observe(viewport.current!);
+    observer.observe(body.current!);
+    return () => observer.disconnect();
+  }, []);
+  const ratio = Math.min(1, (width - 16) / 800) * zoom;
+  return (
+    <>
+      {height > 1130 && (
+        <div role="alert">
+          このページは標準サイズを超えています。下にスクロールできます。
+        </div>
+      )}
+      <div className="viewport" ref={viewport}>
+        <div
+          className="frame"
+          style={{ width: 800 * ratio, height: height * ratio }}
+        >
+          <div
+            className="paper"
+            style={{ height, transform: "scale(" + ratio + ")" }}
+          >
+            <div ref={body} className="body">
+              <header>
+                <h1>{lesson.title}</h1>
+                <span>{lesson.titleJa}</span>
+              </header>
+              {page.blocks.map((block) => (
+                <Content
+                  key={block.id}
+                  lesson={lesson}
+                  block={block}
+                  folder={asset(
+                    entry.path.slice(0, entry.path.lastIndexOf("/") + 1),
+                  )}
+                />
+              ))}
+            </div>
+            <div className="folio">
+              Personal English Book <span>{pages}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
